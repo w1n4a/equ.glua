@@ -90,3 +90,5 @@ function EquFile:print()
         end
   end
 end
+
+return EquFile
