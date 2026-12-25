@@ -15,19 +15,35 @@ function EquFile:load()
     local data = {}
 
     if file then
-      for i in file:lines() do
-        local kv = stx.split(i, "=")
-        local num = tonumber(kv[2])
-        if num then
-          data[kv[1]] = num
-        else
-          data[kv[1]] = kv[2]
+        for i in file:lines() do
+            if not stx.lfind(i, "=") then
+                goto continue
+            end
+            local kv = stx.split(i, "=")
+            local k = stx.strip(kv[1])
+            local v = stx.strip(kv[2])
+            local num = tonumber(v)
+            if num then
+                data[k] = num
+            elseif stx.startswith(v, "[") and stx.endswith(v, "]") then
+                local strw = string.sub(v, 2, -2)
+                local strw2 = stx.split(strw, ",")
+                local vec = {}
+
+                for _,val in ipairs(strw2) do
+                    table.insert(vec,stx.strip(val))
+                end
+
+                data[k] = vec
+            else
+                data[k] = v
+            end
+            ::continue::
         end
-      end
       file:close()
       return data
     else
-      err("Cant read this file")
+      error(err)
     end
   end
 end
@@ -66,11 +82,11 @@ end
 
 function EquFile:print()
   local data = self:load()
-  for k, v in pairs(data) do
-    print(k .. "=" .. v)
+    for k, v in pairs(data) do
+        if type(v) == "table" then
+            print(k .. " = " .. "#["..table.concat(v, ",").."]")
+        else
+            print(k .. " = " .. v)
+        end
   end
 end
-
-local a = EquFile.new("test.dat")
-a:rem({ "old" })
-a:print()
