@@ -1,0 +1,12 @@
+{
+	"title": "equ",
+	"type": "ServerContent",
+	"tags": ["build", "roleplay"],
+	"ignore": [
+		".git/*",
+		".gitignore",
+		"README.md",
+		"LICENSE",
+		"*.dat"
+	]
+}

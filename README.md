@@ -1,6 +1,6 @@
-## Equ for lua
+## Equ for Glua
 
-Equ-lua is rust package (original - <https://github.com/w1n4a/equ>) but for lua.
+equ.glua is rust package (original - <https://github.com/w1n4a/equ>) but for Glua.
 
 ## new
 Creates new EquFile
@@ -30,10 +30,10 @@ Writes table to file as text
 
 ```lua
 local file = EquFile.new("test.dat")
-local file = {
+local data = {
     ["Hello!"] = "Hi!!!"
 }
-file:write(file)
+file:write(data)
 ```
 
 ## add
@@ -41,10 +41,10 @@ Adds table to file as text
 
 ```lua
 local file = EquFile.new("test.dat")
-local file = {
+local data = {
     ["Hello!"] = "Hi!!!"
 }
-file:add(file)
+file:add(data)
 ```
 
 ## rem
@@ -52,8 +52,8 @@ Removes table in file
 
 ```lua
 local file = EquFile.new("test.dat")
-local file = {"Hello!"}
-file:rem(file)
+local data = {"Hello!"}
+file:rem(data)
 ```
 
 ## License

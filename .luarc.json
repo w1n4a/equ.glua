@@ -1,8 +1,0 @@
-{
-  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/refs/heads/main/setting/schema.json",
-  "runtime.version": "Lua 5.5",
-  "workspace.library": [
-    "/usr/share/lua/5.5",
-    "./lua_modules/share/lua/5.5"
-  ]
-}
