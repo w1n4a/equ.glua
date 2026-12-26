@@ -1,4 +1,4 @@
-local EquFile = {}
+EquFile = {}
 EquFile.__index = EquFile
 
 function EquFile.new(path_str)
