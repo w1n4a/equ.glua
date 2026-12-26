@@ -48,7 +48,11 @@ function EquFile:write(tmap)
     local data = ""
 
     for k, v in pairs(tmap) do
-    data = data .. k .. "=" .. v .. "\n"
+        if type(v) == "table" then
+            data = data..k .. " = " .. "#["..table.concat(v, ",").."]\n")
+        else
+            data = data .. k .. "=" .. v .. "\n"
+        end
     end
 
     file.Write(self.path, data)
