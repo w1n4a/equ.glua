@@ -49,7 +49,7 @@ function EquFile:write(tmap)
 
     for k, v in pairs(tmap) do
         if type(v) == "table" then
-            data = data..k .. " = " .. "#["..table.concat(v, ",").."]\n"
+            data = data..k .. " = " .. "["..table.concat(v, ",").."]\n"
         else
             data = data .. k .. "=" .. v .. "\n"
         end
